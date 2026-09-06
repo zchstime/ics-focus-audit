@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "ics-focus-audit"
+version = "0.1.0"
+description = "Analyze calendar exports for focus time, meeting load, fragmentation, and recovery gaps."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "zchstime" }]
+keywords = ['calendar', 'ics', 'productivity', 'time-management', 'analytics', 'privacy']
+[project.scripts]
+ics-focus = "ics_focus_audit.__main__:main"
+[tool.setuptools.packages.find]
+where = ["src"]
