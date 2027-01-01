@@ -17,6 +17,7 @@ Analyze calendar exports for focus time, meeting load, fragmentation, and recove
 - Standard ICS event parsing
 - Meeting-load summaries
 - Focus-block and gap analysis
+- Back-to-back streaks count runs of two or more same-day meetings with gaps of zero to under ten minutes. Overlaps and longer breaks end a run.
 - No calendar account access
 - Zero third-party runtime dependencies
 
