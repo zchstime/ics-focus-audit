@@ -31,5 +31,9 @@ def analyze(items):
 def markdown(x): return f"# Calendar Focus Audit\n\n- Events: **{x['events']}**\n- Meeting time: **{x['minutes']/60:.1f} hours**\n- Short meetings (≤30 min): **{x['short']}**\n- Focus gaps (≥90 min): **{x['focus_gaps']}**\n- Median between-event gap: **{x['median_gap'] if x['median_gap'] is not None else 'n/a'} minutes**\n"
 def main(argv=None):
  p=argparse.ArgumentParser(description="Analyze an ICS export for meeting load and focus gaps"); p.add_argument("ics"); p.add_argument("--output")
- a=p.parse_args(argv); text=markdown(analyze(events(a.ics))); Path(a.output).write_text(text) if a.output else print(text)
+ a=p.parse_args(argv)
+ if a.output and Path(a.output).exists() and Path(a.output).samefile(a.ics):
+  p.error("--output must be different from the input calendar")
+ text=markdown(analyze(events(a.ics)))
+ Path(a.output).write_text(text, encoding="utf-8") if a.output else print(text)
 if __name__=="__main__": main()
